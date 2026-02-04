@@ -1,0 +1,904 @@
+/**
+ * CBR+PNK System Styles
+ * Cyberpunk aesthetic - dark backgrounds, neon accents
+ */
+
+/* ============================================
+   CSS VARIABLES / THEME
+   ============================================ */
+:root {
+  --cbrpnk-yellow: #f0e020;
+  --cbrpnk-cyan: #00d4d4;
+  --cbrpnk-pink: #ff0080;
+  --cbrpnk-magenta: #d400d4;
+  --cbrpnk-dark: #0a0a0a;
+  --cbrpnk-darker: #050505;
+  --cbrpnk-grey: #1a1a1a;
+  --cbrpnk-grey-light: #2a2a2a;
+  --cbrpnk-text: #e0e0e0;
+  --cbrpnk-text-dim: #808080;
+  --cbrpnk-danger: #ff3333;
+  --cbrpnk-success: #33ff33;
+  --cbrpnk-border: #333333;
+  --cbrpnk-glow: 0 0 10px var(--cbrpnk-cyan);
+}
+
+/* ============================================
+   SHEET CONTAINER
+   ============================================ */
+.cbrpnk.sheet.actor {
+  background: var(--cbrpnk-dark);
+  border: 2px solid var(--cbrpnk-yellow);
+  color: var(--cbrpnk-text);
+  font-family: 'Courier New', 'Consolas', monospace;
+}
+
+.cbrpnk.sheet.actor form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.cbrpnk .sheet-header {
+  display: flex;
+  gap: 15px;
+  padding: 10px;
+  background: var(--cbrpnk-darker);
+  border-bottom: 2px solid var(--cbrpnk-yellow);
+}
+
+.cbrpnk .profile-img {
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--cbrpnk-cyan);
+  object-fit: cover;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.cbrpnk .profile-img:hover {
+  border-color: var(--cbrpnk-pink);
+  box-shadow: var(--cbrpnk-glow);
+}
+
+.cbrpnk .header-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cbrpnk .header-fields input,
+.cbrpnk .header-fields textarea {
+  background: var(--cbrpnk-grey);
+  border: 1px solid var(--cbrpnk-border);
+  color: var(--cbrpnk-yellow);
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.cbrpnk .header-fields input:first-child {
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cbrpnk .header-fields textarea {
+  flex: 1;
+  resize: none;
+  font-style: italic;
+  color: var(--cbrpnk-text-dim);
+}
+
+/* ============================================
+   TABS NAVIGATION
+   ============================================ */
+.cbrpnk .sheet-tabs {
+  display: flex;
+  background: var(--cbrpnk-grey);
+  border-bottom: 2px solid var(--cbrpnk-yellow);
+}
+
+.cbrpnk .sheet-tabs .item {
+  flex: 1;
+  padding: 8px 15px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--cbrpnk-text-dim);
+  cursor: pointer;
+  border-right: 1px solid var(--cbrpnk-border);
+  transition: all 0.2s;
+}
+
+.cbrpnk .sheet-tabs .item:last-child {
+  border-right: none;
+}
+
+.cbrpnk .sheet-tabs .item:hover {
+  background: var(--cbrpnk-grey-light);
+  color: var(--cbrpnk-cyan);
+}
+
+.cbrpnk .sheet-tabs .item.active {
+  background: var(--cbrpnk-dark);
+  color: var(--cbrpnk-yellow);
+  border-bottom: 2px solid var(--cbrpnk-yellow);
+  margin-bottom: -2px;
+}
+
+/* ============================================
+   SHEET BODY / TABS CONTENT
+   ============================================ */
+.cbrpnk .sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.cbrpnk .sheet-body .tab {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cbrpnk .sheet-body .tab.active {
+  display: flex;
+}
+
+/* ============================================
+   COMMON FORM ELEMENTS
+   ============================================ */
+.cbrpnk input[type="text"],
+.cbrpnk input[type="number"],
+.cbrpnk select,
+.cbrpnk textarea {
+  background: var(--cbrpnk-grey);
+  border: 1px solid var(--cbrpnk-border);
+  color: var(--cbrpnk-text);
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.cbrpnk input[type="text"]:focus,
+.cbrpnk input[type="number"]:focus,
+.cbrpnk select:focus,
+.cbrpnk textarea:focus {
+  outline: none;
+  border-color: var(--cbrpnk-cyan);
+  box-shadow: 0 0 5px var(--cbrpnk-cyan);
+}
+
+.cbrpnk input[type="number"] {
+  width: 50px;
+  text-align: center;
+}
+
+.cbrpnk select {
+  cursor: pointer;
+}
+
+.cbrpnk label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--cbrpnk-text-dim);
+}
+
+/* Checkbox styling */
+.cbrpnk input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--cbrpnk-grey);
+  border: 1px solid var(--cbrpnk-border);
+  cursor: pointer;
+  position: relative;
+}
+
+.cbrpnk input[type="checkbox"]:checked {
+  background: var(--cbrpnk-cyan);
+  border-color: var(--cbrpnk-cyan);
+}
+
+.cbrpnk input[type="checkbox"]:checked::after {
+  content: '//';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--cbrpnk-dark);
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* ============================================
+   ANGLE SECTION
+   ============================================ */
+.cbrpnk .angle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-pink);
+}
+
+.cbrpnk .angle select {
+  min-width: 150px;
+  font-weight: bold;
+  color: var(--cbrpnk-pink);
+}
+
+.cbrpnk .angle input[type="text"] {
+  flex: 1;
+}
+
+/* ============================================
+   APPROACHES SECTION
+   ============================================ */
+.cbrpnk .approaches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.cbrpnk .approach {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-cyan);
+}
+
+.cbrpnk .approach label:first-child {
+  min-width: 80px;
+  font-weight: bold;
+  color: var(--cbrpnk-cyan);
+}
+
+.cbrpnk .approach input[type="number"] {
+  width: 40px;
+}
+
+.cbrpnk .glitch-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--cbrpnk-danger);
+  font-size: 10px;
+}
+
+.cbrpnk .glitch-label input:checked {
+  background: var(--cbrpnk-danger);
+  border-color: var(--cbrpnk-danger);
+}
+
+/* ============================================
+   SKILLS SECTION
+   ============================================ */
+.cbrpnk .skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.cbrpnk .skill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--cbrpnk-grey);
+  border-left: 2px solid var(--cbrpnk-yellow);
+}
+
+.cbrpnk .skill label {
+  min-width: 100px;
+  font-size: 10px;
+  color: var(--cbrpnk-yellow);
+}
+
+.cbrpnk .skill input[type="number"] {
+  width: 35px;
+}
+
+.cbrpnk .skill input[type="text"] {
+  flex: 1;
+  font-size: 10px;
+  font-style: italic;
+}
+
+/* ============================================
+   STRESS SECTION
+   ============================================ */
+.cbrpnk .stress {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-magenta);
+}
+
+.cbrpnk .stress > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--cbrpnk-magenta);
+}
+
+.cbrpnk .stress-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cbrpnk .stress-track input[type="number"] {
+  width: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--cbrpnk-magenta);
+}
+
+.cbrpnk .stress-track span {
+  color: var(--cbrpnk-text-dim);
+}
+
+.cbrpnk .overload-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--cbrpnk-danger);
+  font-weight: bold;
+}
+
+.cbrpnk .overload-label input:checked {
+  background: var(--cbrpnk-danger);
+  border-color: var(--cbrpnk-danger);
+  animation: glitch-flicker 0.5s infinite;
+}
+
+@keyframes glitch-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ============================================
+   HARM SECTION
+   ============================================ */
+.cbrpnk .harm {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-danger);
+}
+
+.cbrpnk .harm > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--cbrpnk-danger);
+}
+
+.cbrpnk .harm-level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.cbrpnk .harm-number {
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cbrpnk-danger);
+  color: var(--cbrpnk-dark);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.cbrpnk .harm-level input {
+  flex: 1;
+}
+
+.cbrpnk .harm-level-out .harm-number {
+  background: var(--cbrpnk-dark);
+  border: 2px solid var(--cbrpnk-danger);
+  color: var(--cbrpnk-danger);
+}
+
+/* ============================================
+   GEAR TAB
+   ============================================ */
+.cbrpnk .load-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-yellow);
+}
+
+.cbrpnk .load-section label {
+  font-weight: bold;
+  color: var(--cbrpnk-yellow);
+}
+
+.cbrpnk .load-current {
+  margin-left: auto;
+  color: var(--cbrpnk-text-dim);
+}
+
+.cbrpnk .signature-augmentation {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-cyan);
+}
+
+.cbrpnk .signature-augmentation h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cbrpnk-cyan);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cbrpnk .signature-augmentation input[type="text"] {
+  width: calc(50% - 10px);
+  margin-right: 10px;
+  margin-bottom: 8px;
+}
+
+.cbrpnk .gear-list,
+.cbrpnk .augmentations-list {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+}
+
+.cbrpnk .gear-list h3,
+.cbrpnk .augmentations-list h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cbrpnk-yellow);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--cbrpnk-border);
+  padding-bottom: 5px;
+}
+
+.cbrpnk .gear-item,
+.cbrpnk .augmentation-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  border-bottom: 1px solid var(--cbrpnk-border);
+}
+
+.cbrpnk .gear-item:last-child,
+.cbrpnk .augmentation-item:last-child {
+  border-bottom: none;
+}
+
+.cbrpnk .gear-name,
+.cbrpnk .aug-name {
+  font-weight: bold;
+}
+
+.cbrpnk .gear-load {
+  color: var(--cbrpnk-text-dim);
+  font-size: 10px;
+}
+
+.cbrpnk .aug-feature {
+  color: var(--cbrpnk-text-dim);
+  font-style: italic;
+  font-size: 11px;
+}
+
+/* ============================================
+   NOTES TAB
+   ============================================ */
+.cbrpnk .economy {
+  display: flex;
+  gap: 20px;
+}
+
+.cbrpnk .debt,
+.cbrpnk .cred {
+  flex: 1;
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cbrpnk .debt {
+  border-left: 3px solid var(--cbrpnk-danger);
+}
+
+.cbrpnk .debt label {
+  color: var(--cbrpnk-danger);
+  font-weight: bold;
+}
+
+.cbrpnk .cred {
+  border-left: 3px solid var(--cbrpnk-success);
+}
+
+.cbrpnk .cred label {
+  color: var(--cbrpnk-success);
+  font-weight: bold;
+}
+
+.cbrpnk .debt input,
+.cbrpnk .cred input {
+  width: 60px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.cbrpnk .hunted-section {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-danger);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.cbrpnk .hunted-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  color: var(--cbrpnk-danger);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cbrpnk .hunted-section input[type="text"] {
+  flex: 1;
+  min-width: 150px;
+}
+
+.cbrpnk .notes-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cbrpnk .notes-section label {
+  margin-bottom: 5px;
+  color: var(--cbrpnk-yellow);
+  font-weight: bold;
+}
+
+.cbrpnk .notes-area {
+  flex: 1;
+  min-height: 200px;
+  resize: vertical;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+.cbrpnk ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cbrpnk ::-webkit-scrollbar-track {
+  background: var(--cbrpnk-darker);
+}
+
+.cbrpnk ::-webkit-scrollbar-thumb {
+  background: var(--cbrpnk-yellow);
+  border-radius: 0;
+}
+
+.cbrpnk ::-webkit-scrollbar-thumb:hover {
+  background: var(--cbrpnk-cyan);
+}
+
+/* ============================================
+   PLACEHOLDER STYLING
+   ============================================ */
+.cbrpnk ::placeholder {
+  color: var(--cbrpnk-text-dim);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+/* ============================================
+   +WEIRD TAB - EXPANSION CONTENT
+   ============================================ */
+
+/* Weird color variables */
+:root {
+  --cbrpnk-weird-purple: #9933ff;
+  --cbrpnk-weird-green: #33ff99;
+  --cbrpnk-prdtr-red: #ff4444;
+  --cbrpnk-prdtr-orange: #ff8800;
+}
+
+/* Heritage Section */
+.cbrpnk .heritage-section {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-weird-purple);
+}
+
+.cbrpnk .heritage-section h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cbrpnk-weird-purple);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cbrpnk .heritage-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.cbrpnk .heritage-fields select {
+  min-width: 120px;
+  color: var(--cbrpnk-weird-purple);
+}
+
+.cbrpnk .heritage-fields input[type="text"] {
+  flex: 1;
+  min-width: 150px;
+}
+
+.cbrpnk .heritage-fields textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+}
+
+.cbrpnk .signature-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cbrpnk-cyan);
+  font-size: 10px;
+}
+
+/* Meta-Talents Section */
+.cbrpnk .meta-talents-section {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-weird-green);
+}
+
+.cbrpnk .meta-talents-section h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cbrpnk-weird-green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--cbrpnk-border);
+  padding-bottom: 5px;
+}
+
+.cbrpnk .meta-talent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  border-bottom: 1px solid var(--cbrpnk-border);
+}
+
+.cbrpnk .meta-talent-item:last-child {
+  border-bottom: none;
+}
+
+.cbrpnk .talent-name {
+  font-weight: bold;
+  color: var(--cbrpnk-weird-green);
+}
+
+.cbrpnk .talent-type {
+  color: var(--cbrpnk-text-dim);
+  font-style: italic;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.cbrpnk .signature-badge {
+  background: var(--cbrpnk-cyan);
+  color: var(--cbrpnk-dark);
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.cbrpnk .resistance-used {
+  color: var(--cbrpnk-text-dim);
+  font-size: 10px;
+  text-decoration: line-through;
+}
+
+.cbrpnk .drained-badge {
+  background: var(--cbrpnk-danger);
+  color: var(--cbrpnk-dark);
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: bold;
+  animation: glitch-flicker 0.5s infinite;
+}
+
+/* Weird Drawbacks Section */
+.cbrpnk .weird-drawbacks-section {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-magenta);
+}
+
+.cbrpnk .weird-drawbacks-section h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cbrpnk-magenta);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cbrpnk .drawback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: var(--cbrpnk-darker);
+  border: 1px solid var(--cbrpnk-border);
+}
+
+.cbrpnk .drawback:last-child {
+  margin-bottom: 0;
+}
+
+.cbrpnk .drawback-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+  font-weight: bold;
+  color: var(--cbrpnk-magenta);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cbrpnk .drawback input[type="text"],
+.cbrpnk .drawback select {
+  flex: 1;
+  min-width: 120px;
+}
+
+.cbrpnk .trauma-note {
+  color: var(--cbrpnk-danger);
+  font-size: 10px;
+  font-style: italic;
+}
+
+/* PRDTR Section */
+.cbrpnk .prdtr-section {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-prdtr-red);
+}
+
+.cbrpnk .prdtr-section h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cbrpnk-prdtr-red);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cbrpnk .prdtr-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  color: var(--cbrpnk-prdtr-orange);
+  cursor: pointer;
+}
+
+.cbrpnk .prdtr-toggle input:checked {
+  background: var(--cbrpnk-prdtr-red);
+  border-color: var(--cbrpnk-prdtr-red);
+}
+
+.cbrpnk .synergy-fields {
+  margin-top: 10px;
+  padding: 10px;
+  background: var(--cbrpnk-darker);
+  border: 1px solid var(--cbrpnk-prdtr-red);
+}
+
+.cbrpnk .synergy-fields label {
+  color: var(--cbrpnk-prdtr-orange);
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.cbrpnk .synergy-note {
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--cbrpnk-text-dim);
+  font-style: italic;
+}
+
+/* Weird Gear Section */
+.cbrpnk .weird-gear-section {
+  padding: 10px;
+  background: var(--cbrpnk-grey);
+  border-left: 3px solid var(--cbrpnk-weird-purple);
+}
+
+.cbrpnk .weird-gear-section h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cbrpnk-weird-purple);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--cbrpnk-border);
+  padding-bottom: 5px;
+}
+
+.cbrpnk .weird-gear-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  border-bottom: 1px solid var(--cbrpnk-border);
+}
+
+.cbrpnk .weird-gear-item:last-child {
+  border-bottom: none;
+}
+
+.cbrpnk .weird-gear-item .gear-name {
+  color: var(--cbrpnk-weird-purple);
+}
+
+.cbrpnk .weird-type {
+  color: var(--cbrpnk-text-dim);
+  font-style: italic;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.cbrpnk .depleted-badge {
+  background: var(--cbrpnk-text-dim);
+  color: var(--cbrpnk-dark);
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+/* Weird Tab Active State */
+.cbrpnk .sheet-tabs .item[data-tab="weird"]:hover {
+  color: var(--cbrpnk-weird-purple);
+}
+
+.cbrpnk .sheet-tabs .item[data-tab="weird"].active {
+  color: var(--cbrpnk-weird-purple);
+  border-bottom-color: var(--cbrpnk-weird-purple);
+}

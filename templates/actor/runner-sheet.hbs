@@ -1,0 +1,523 @@
+{{!--
+  Runner Character Sheet Template
+
+  HANDLEBARS BASICS:
+  - {{variable}} outputs a value (escaped)
+  - {{{variable}}} outputs raw HTML (for HTMLField data)
+  - {{#if condition}}...{{/if}} for conditionals
+  - {{#each array}}...{{/each}} for loops (use "this" for current item)
+  - Access nested data: {{system.stress.value}}
+  - The "context" from getData() is your root scope
+
+  FOUNDRY-SPECIFIC:
+  - name="system.field.path" binds inputs to actor data (auto-saves on change)
+  - data-action="something" can be used with event listeners
+--}}
+
+{{!-- Main form wrapper - required for Foundry sheets --}}
+<form class="{{cssClass}} flexcol" autocomplete="off">
+
+  {{!-- ============================================ --}}
+  {{!-- HEADER SECTION --}}
+  {{!-- ============================================ --}}
+  {{!-- TODO: Create a header with:
+       - Actor image (use <img src="{{actor.img}}" data-edit="img" />)
+       - Handle input (name="system.handle")
+       - Pronouns input (name="system.pronouns")
+       - Look textarea (name="system.look")
+  --}}
+  <header class="sheet-header">
+     <img src="{{actor.img}}" data-edit="img" class="profile-img" />
+     <div class="header-fields">
+          <input type="text" name="system.handle" value="{{system.handle}}" placeholder ="Handle"/>
+          <input type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder ="Pronouns"/>
+          <textarea name="system.look" placeholder="Look">{{system.look}}</textarea>
+     </div>
+
+
+  </header>
+
+  {{!-- ============================================ --}}
+  {{!-- NAVIGATION TABS --}}
+  {{!-- ============================================ --}}
+  {{!-- TODO: Create tab navigation
+       - Use class="sheet-tabs" (matches tabs config in sheet class)
+       - Each tab link needs: class="item" data-tab="tabname"
+       - Suggested tabs: main, gear, notes
+  --}}
+  <nav class="sheet-tabs">
+       <a class="item" data-tab="main">MAIN</a>
+       <a class="item" data-tab="gear">GEAR</a>
+       <a class="item" data-tab="weird">+WEIRD</a>
+       <a class="item" data-tab="notes">NOTES</a>
+  </nav>
+
+  {{!-- ============================================ --}}
+  {{!-- SHEET BODY (tab content) --}}
+  {{!-- ============================================ --}}
+  <section class="sheet-body">
+
+    {{!-- MAIN TAB --}}
+    {{!-- TODO: Create div with class="tab" data-tab="main"
+         This tab should contain:
+         - Angle selection (dropdown or radio buttons)
+         - Approaches section (4 approaches with ratings 0-2)
+         - Skills section (11 skills with ratings 0-3 and expertise fields)
+         - Stress track (8 clickable boxes)
+         - Harm section (3 levels with text inputs)
+    --}}
+    <div class="tab" data-tab="main">
+
+      {{!-- ANGLE --}}
+      {{!-- TODO: Select dropdown for angle type
+           <select name="system.angle.type">
+             <option value="getOut">Get Out</option>
+             ... etc
+           </select>
+           Plus a text input for angle details
+      --}}
+      <div class="angle">
+        <select name="system.angle.type">
+          <option value="getOut" {{#if (eq system.angle.type "getOut")}}selected{{/if}}>G3t 0ut</option>
+          <option value="makeThemPay" {{#if (eq system.angle.type "makeThemPay")}}selected{{/if}}>M4K3 TH3M P4Y!!!</option>
+          <option value="lookAfterThem" {{#if (eq system.angle.type "lookAfterThem")}}selected{{/if}}>l00k 4ft3r Th3m</option>
+          <option value="upgradeLife" {{#if (eq system.angle.type "upgradeLife")}}selected{{/if}}>Upgr4d3 L1f3</option>
+          <option value="learnTheTruth" {{#if (eq system.angle.type "learnTheTruth")}}selected{{/if}}>L34rn Th3 Truth</option>
+          <option value="takeAStand" {{#if (eq system.angle.type "takeAStand")}}selected{{/if}}>T4k3 A St4nd</option>
+        </select>
+        <input type="text" name="system.angle.details" value="{{system.angle.details}}"
+               placeholder="Why? Who? Details..." />
+      </div>
+
+      {{!-- APPROACHES --}}
+      {{!-- TODO: Display 4 approaches
+           Each needs: label, rating display/input, glitched checkbox
+           Example structure for one approach:
+           <div class="approach">
+             <label>Aggressive</label>
+             <input type="number" name="system.approaches.aggressive.value"
+                    value="{{system.approaches.aggressive.value}}" min="0" max="2" />
+             <input type="checkbox" name="system.approaches.aggressive.glitched"
+                    {{checked system.approaches.aggressive.glitched}} />
+           </div>
+      --}}
+      <div class="approaches">
+        {{!-- Aggressive --}}
+        <div class="approach">
+          <label>AGGRESSIVE</label>
+          <input type="number" name="system.approaches.aggressive.value"
+                 value="{{system.approaches.aggressive.value}}" min="0" max="2" />
+          <label class="glitch-label">
+            <input type="checkbox" name="system.approaches.aggressive.glitched"
+                   {{checked system.approaches.aggressive.glitched}} />
+            Glitched
+          </label>
+        </div>
+
+        {{!-- Smart --}}
+        <div class="approach">
+          <label>SMART</label>
+          <input type="number" name="system.approaches.smart.value"
+                 value="{{system.approaches.smart.value}}" min="0" max="2" />
+          <label class="glitch-label">
+            <input type="checkbox" name="system.approaches.smart.glitched"
+                   {{checked system.approaches.smart.glitched}} />
+            Glitched
+          </label>
+        </div>
+
+        {{!-- Empathic --}}
+        <div class="approach">
+          <label>EMPATHIC</label>
+          <input type="number" name="system.approaches.empathic.value"
+                 value="{{system.approaches.empathic.value}}" min="0" max="2" />
+          <label class="glitch-label">
+            <input type="checkbox" name="system.approaches.empathic.glitched"
+                   {{checked system.approaches.empathic.glitched}} />
+            Glitched
+          </label>
+        </div>
+
+        {{!-- Stealthy --}}
+        <div class="approach">
+          <label>STEALTHY</label>
+          <input type="number" name="system.approaches.stealthy.value"
+                 value="{{system.approaches.stealthy.value}}" min="0" max="2" />
+          <label class="glitch-label">
+            <input type="checkbox" name="system.approaches.stealthy.glitched"
+                   {{checked system.approaches.stealthy.glitched}} />
+            Glitched
+          </label>
+        </div>
+      </div>
+
+
+
+      {{!-- SKILLS --}}
+      <div class="skills">
+        <div class="skill">
+          <label>ANALYZE</label>
+          <input type="number" name="system.skills.analyze.value"
+                 value="{{system.skills.analyze.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.analyze.expertise"
+                 value="{{system.skills.analyze.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>ATHLETICS</label>
+          <input type="number" name="system.skills.athletics.value"
+                 value="{{system.skills.athletics.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.athletics.expertise"
+                 value="{{system.skills.athletics.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>CLOSE COMBAT</label>
+          <input type="number" name="system.skills.closeCombat.value"
+                 value="{{system.skills.closeCombat.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.closeCombat.expertise"
+                 value="{{system.skills.closeCombat.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>CODING</label>
+          <input type="number" name="system.skills.coding.value"
+                 value="{{system.skills.coding.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.coding.expertise"
+                 value="{{system.skills.coding.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>INFLUENCE</label>
+          <input type="number" name="system.skills.influence.value"
+                 value="{{system.skills.influence.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.influence.expertise"
+                 value="{{system.skills.influence.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>PILOTING</label>
+          <input type="number" name="system.skills.piloting.value"
+                 value="{{system.skills.piloting.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.piloting.expertise"
+                 value="{{system.skills.piloting.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>RANGED COMBAT</label>
+          <input type="number" name="system.skills.rangedCombat.value"
+                 value="{{system.skills.rangedCombat.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.rangedCombat.expertise"
+                 value="{{system.skills.rangedCombat.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>RIGGING</label>
+          <input type="number" name="system.skills.rigging.value"
+                 value="{{system.skills.rigging.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.rigging.expertise"
+                 value="{{system.skills.rigging.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>SCIENCES</label>
+          <input type="number" name="system.skills.sciences.value"
+                 value="{{system.skills.sciences.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.sciences.expertise"
+                 value="{{system.skills.sciences.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>STREETWISE</label>
+          <input type="number" name="system.skills.streetwise.value"
+                 value="{{system.skills.streetwise.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.streetwise.expertise"
+                 value="{{system.skills.streetwise.expertise}}" placeholder="Expertise" />
+        </div>
+
+        <div class="skill">
+          <label>ATTUNE</label>
+          <input type="number" name="system.skills.attune.value"
+                 value="{{system.skills.attune.value}}" min="0" max="3" />
+          <input type="text" name="system.skills.attune.expertise"
+                 value="{{system.skills.attune.expertise}}" placeholder="Expertise" />
+        </div>
+      </div>
+
+      {{!-- STRESS --}}
+      <div class="stress">
+        <label>STRESS</label>
+        <div class="stress-track">
+          {{!-- Simple number input for stress value --}}
+          <input type="number" name="system.stress.value"
+                 value="{{system.stress.value}}" min="0" max="{{system.stress.max}}" />
+          <span>/ {{system.stress.max}}</span>
+          <label class="overload-label">
+            <input type="checkbox" name="system.stress.overloaded"
+                   {{checked system.stress.overloaded}} />
+            OVERLOADED
+          </label>
+        </div>
+      </div>
+
+      {{!-- HARM --}}
+      <div class="harm">
+        <label>HARM</label>
+        <div class="harm-level">
+          <span class="harm-number">1</span>
+          <input type="text" name="system.harm.level1.description"
+                 value="{{system.harm.level1.description}}" placeholder="Level 1 (-1d)" />
+        </div>
+        <div class="harm-level">
+          <span class="harm-number">2</span>
+          <input type="text" name="system.harm.level2.description"
+                 value="{{system.harm.level2.description}}" placeholder="Level 2 (-1d)" />
+        </div>
+        <div class="harm-level harm-level-out">
+          <span class="harm-number">3</span>
+          <input type="text" name="system.harm.level3.description"
+                 value="{{system.harm.level3.description}}" placeholder="Level 3 (OUT)" />
+        </div>
+      </div>
+
+    </div>
+
+    {{!-- GEAR TAB --}}
+    <div class="tab" data-tab="gear">
+
+      {{!-- LOAD --}}
+      <div class="load-section">
+        <label>LOAD</label>
+        <select name="system.load.level">
+          <option value="light" {{#if (eq system.load.level "light")}}selected{{/if}}>Light (3)</option>
+          <option value="medium" {{#if (eq system.load.level "medium")}}selected{{/if}}>Medium (5)</option>
+          <option value="heavy" {{#if (eq system.load.level "heavy")}}selected{{/if}}>Heavy (7)</option>
+        </select>
+        <span class="load-current">Current: {{system.load.current}}</span>
+      </div>
+
+      {{!-- SIGNATURE AUGMENTATION --}}
+      <div class="signature-augmentation">
+        <h3>SIGNATURE AUGMENTATION</h3>
+        <input type="text" name="system.signatureAugmentation.name"
+               value="{{system.signatureAugmentation.name}}" placeholder="Model/Brand" />
+        <input type="text" name="system.signatureAugmentation.feature"
+               value="{{system.signatureAugmentation.feature}}" placeholder="Primary Feature" />
+        <label class="glitch-label">
+          <input type="checkbox" name="system.signatureAugmentation.glitched"
+                 {{checked system.signatureAugmentation.glitched}} />
+          Glitched
+        </label>
+      </div>
+
+      {{!-- GEAR LIST --}}
+      <div class="gear-list">
+        <h3>GEAR</h3>
+        {{#each actor.items}}
+          {{#if (eq this.type "gear")}}
+            <div class="gear-item" data-item-id="{{this._id}}">
+              <span class="gear-name">{{this.name}}</span>
+              <span class="gear-load">Load: {{this.system.loadCost}}</span>
+              <input type="checkbox" data-field="system.carried"
+                     {{checked this.system.carried}} disabled />
+              <span>Carried</span>
+            </div>
+          {{/if}}
+        {{/each}}
+      </div>
+
+      {{!-- AUGMENTATIONS LIST --}}
+      <div class="augmentations-list">
+        <h3>AUGMENTATIONS</h3>
+        {{#each actor.items}}
+          {{#if (eq this.type "augmentation")}}
+            <div class="augmentation-item" data-item-id="{{this._id}}">
+              <span class="aug-name">{{this.name}}</span>
+              <span class="aug-feature">{{this.system.feature}}</span>
+            </div>
+          {{/if}}
+        {{/each}}
+      </div>
+
+    </div>
+
+    {{!-- +WEIRD TAB --}}
+    <div class="tab" data-tab="weird">
+
+      {{!-- META-HUMAN HERITAGE --}}
+      <div class="heritage-section">
+        <h3>META-HUMAN HERITAGE</h3>
+        <div class="heritage-fields">
+          <select name="system.heritage.type">
+            <option value="" {{#if (eq system.heritage.type "")}}selected{{/if}}>— None —</option>
+            <option value="elfoid" {{#if (eq system.heritage.type "elfoid")}}selected{{/if}}>Elfoid</option>
+            <option value="dwarfoid" {{#if (eq system.heritage.type "dwarfoid")}}selected{{/if}}>Dwarfoid</option>
+            <option value="goblinoid" {{#if (eq system.heritage.type "goblinoid")}}selected{{/if}}>Goblinoid</option>
+            <option value="custom" {{#if (eq system.heritage.type "custom")}}selected{{/if}}>Custom</option>
+          </select>
+          <input type="text" name="system.heritage.name"
+                 value="{{system.heritage.name}}" placeholder="Heritage Name" />
+          <textarea name="system.heritage.traits" placeholder="Physical/cultural traits...">{{system.heritage.traits}}</textarea>
+          <label class="signature-label">
+            <input type="checkbox" name="system.heritage.isSignatureAugment"
+                   {{checked system.heritage.isSignatureAugment}} />
+            Is Signature Augment
+          </label>
+        </div>
+      </div>
+
+      {{!-- META-TALENTS --}}
+      <div class="meta-talents-section">
+        <h3>META-TALENTS</h3>
+        {{#each actor.items}}
+          {{#if (eq this.type "metaTalent")}}
+            <div class="meta-talent-item" data-item-id="{{this._id}}">
+              <span class="talent-name">{{this.name}}</span>
+              <span class="talent-type">{{this.system.talentType}}</span>
+              {{#if this.system.isSignature}}
+                <span class="signature-badge">SIG</span>
+              {{/if}}
+              {{#if this.system.specialResistanceUsed}}
+                <span class="resistance-used">Resistance Used</span>
+              {{/if}}
+              {{#if this.system.drained}}
+                <span class="drained-badge">DRAINED</span>
+              {{/if}}
+            </div>
+          {{/if}}
+        {{/each}}
+      </div>
+
+      {{!-- WEIRD DRAWBACKS --}}
+      <div class="weird-drawbacks-section">
+        <h3>WEIRD DRAWBACKS</h3>
+
+        {{!-- Strange Dependency --}}
+        <div class="drawback strange-dependency">
+          <label class="drawback-label">
+            <input type="checkbox" name="system.weirdDrawbacks.strangeDependency.active"
+                   {{checked system.weirdDrawbacks.strangeDependency.active}} />
+            STRANGE DEPENDENCY
+          </label>
+          <input type="text" name="system.weirdDrawbacks.strangeDependency.substance"
+                 value="{{system.weirdDrawbacks.strangeDependency.substance}}"
+                 placeholder="What substance do you crave?" />
+        </div>
+
+        {{!-- Weakness --}}
+        <div class="drawback weakness">
+          <label class="drawback-label">
+            <input type="checkbox" name="system.weirdDrawbacks.weakness.active"
+                   {{checked system.weirdDrawbacks.weakness.active}} />
+            WEAKNESS
+          </label>
+          <select name="system.weirdDrawbacks.weakness.substance">
+            <option value="" {{#if (eq system.weirdDrawbacks.weakness.substance "")}}selected{{/if}}>— Select —</option>
+            <option value="coldIron" {{#if (eq system.weirdDrawbacks.weakness.substance "coldIron")}}selected{{/if}}>Cold Iron</option>
+            <option value="silver" {{#if (eq system.weirdDrawbacks.weakness.substance "silver")}}selected{{/if}}>Silver</option>
+            <option value="salt" {{#if (eq system.weirdDrawbacks.weakness.substance "salt")}}selected{{/if}}>Salt</option>
+            <option value="sunlight" {{#if (eq system.weirdDrawbacks.weakness.substance "sunlight")}}selected{{/if}}>Sunlight</option>
+            <option value="custom" {{#if (eq system.weirdDrawbacks.weakness.substance "custom")}}selected{{/if}}>Custom</option>
+          </select>
+          {{#if (eq system.weirdDrawbacks.weakness.substance "custom")}}
+            <input type="text" name="system.weirdDrawbacks.weakness.customSubstance"
+                   value="{{system.weirdDrawbacks.weakness.customSubstance}}"
+                   placeholder="Custom weakness..." />
+          {{/if}}
+        </div>
+
+        {{!-- Trauma --}}
+        <div class="drawback trauma">
+          <label class="drawback-label">
+            <input type="checkbox" name="system.weirdDrawbacks.trauma.active"
+                   {{checked system.weirdDrawbacks.trauma.active}} />
+            TRAUMA
+          </label>
+          <select name="system.weirdDrawbacks.trauma.affectedApproach">
+            <option value="" {{#if (eq system.weirdDrawbacks.trauma.affectedApproach "")}}selected{{/if}}>— Select Approach —</option>
+            <option value="aggressive" {{#if (eq system.weirdDrawbacks.trauma.affectedApproach "aggressive")}}selected{{/if}}>Aggressive</option>
+            <option value="smart" {{#if (eq system.weirdDrawbacks.trauma.affectedApproach "smart")}}selected{{/if}}>Smart</option>
+            <option value="empathic" {{#if (eq system.weirdDrawbacks.trauma.affectedApproach "empathic")}}selected{{/if}}>Empathic</option>
+            <option value="stealthy" {{#if (eq system.weirdDrawbacks.trauma.affectedApproach "stealthy")}}selected{{/if}}>Stealthy</option>
+          </select>
+          <span class="trauma-note">(Starts Glitched)</span>
+        </div>
+      </div>
+
+      {{!-- PRDTR MODE / SYNERGY --}}
+      <div class="prdtr-section">
+        <h3>PRDTR MODE</h3>
+        <label class="prdtr-toggle">
+          <input type="checkbox" name="system.synergy.enabled"
+                 {{checked system.synergy.enabled}} />
+          Enable PRDTR Rules
+        </label>
+        {{#if system.synergy.enabled}}
+          <div class="synergy-fields">
+            <label>Synergy Contribution</label>
+            <input type="number" name="system.synergy.contribution"
+                   value="{{system.synergy.contribution}}" min="0" />
+            <p class="synergy-note">Team starts with Synergy = # Runners. Each runner starts with 2 Stress marked.</p>
+          </div>
+        {{/if}}
+      </div>
+
+      {{!-- WEIRD GEAR --}}
+      <div class="weird-gear-section">
+        <h3>WEIRD GEAR</h3>
+        {{#each actor.items}}
+          {{#if (eq this.type "gear")}}
+            {{#if this.system.isWeird}}
+              <div class="weird-gear-item" data-item-id="{{this._id}}">
+                <span class="gear-name">{{this.name}}</span>
+                <span class="weird-type">{{this.system.weirdType}}</span>
+                {{#if this.system.depleted}}
+                  <span class="depleted-badge">DEPLETED</span>
+                {{/if}}
+              </div>
+            {{/if}}
+          {{/if}}
+        {{/each}}
+      </div>
+
+    </div>
+
+    {{!-- NOTES TAB --}}
+    <div class="tab" data-tab="notes">
+
+      {{!-- DEBT / CRED --}}
+      <div class="economy">
+        <div class="debt">
+          <label>DEBT</label>
+          <input type="number" name="system.debt" value="{{system.debt}}" min="0" />
+        </div>
+        <div class="cred">
+          <label>CRED</label>
+          <input type="number" name="system.cred" value="{{system.cred}}" min="0" />
+        </div>
+      </div>
+
+      {{!-- HUNTED --}}
+      <div class="hunted-section">
+        <label class="hunted-label">
+          <input type="checkbox" name="system.hunted.active"
+                 {{checked system.hunted.active}} />
+          HUNTED
+        </label>
+        <input type="text" name="system.hunted.hunter"
+               value="{{system.hunted.hunter}}" placeholder="Who sent them?" />
+        <input type="text" name="system.hunted.reason"
+               value="{{system.hunted.reason}}" placeholder="What for?" />
+      </div>
+
+      {{!-- NOTES --}}
+      <div class="notes-section">
+        <label>NOTES</label>
+        <textarea name="system.notes" class="notes-area">{{{system.notes}}}</textarea>
+      </div>
+
+    </div>
+
+  </section>
+
+</form>

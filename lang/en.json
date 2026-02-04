@@ -1,0 +1,214 @@
+{
+  "CBRPNK": {
+    "ActorType": {
+      "runner": "Runner"
+    },
+    "ItemType": {
+      "gear": "Gear",
+      "augmentation": "Augmentation",
+      "metaTalent": "Meta-Talent"
+    },
+    "Approaches": {
+      "aggressive": "Aggressive",
+      "smart": "Smart",
+      "empathic": "Empathic",
+      "stealthy": "Stealthy"
+    },
+    "Skills": {
+      "analyze": "Analyze",
+      "athletics": "Athletics",
+      "closeCombat": "Close Combat",
+      "coding": "Coding",
+      "influence": "Influence",
+      "piloting": "Piloting",
+      "rangedCombat": "Ranged Combat",
+      "rigging": "Rigging",
+      "sciences": "Sciences",
+      "streetwise": "Streetwise",
+      "attune": "Attune"
+    },
+    "Angles": {
+      "getOut": "Get Out",
+      "upgradeLife": "Upgrade Life",
+      "makeThemPay": "Make Them Pay",
+      "learnTheTruth": "Learn the Truth",
+      "lookAfterThem": "Look After Them",
+      "takeAStand": "Take a Stand"
+    },
+    "Load": {
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy"
+    },
+    "Weird": {
+      "title": "+Weird",
+      "heritage": "Heritage",
+      "metaTalent": "Meta-Talent",
+      "metaHuman": "Meta-Human",
+      "HeritageTypes": {
+        "elfoid": "Elfoid",
+        "dwarfoid": "Dwarfoid",
+        "goblinoid": "Goblinoid",
+        "custom": "Custom"
+      },
+      "HeritageTraits": {
+        "heightenedSenses": "Heightened Sensory Perception",
+        "diseaseResistance": "Disease Resistance",
+        "toxinResistance": "Toxin Resistance",
+        "supernaturalEndurance": "Supernatural Endurance",
+        "painTolerance": "Pain Tolerance",
+        "regeneration": "Accelerated Regeneration"
+      },
+      "TalentTypes": {
+        "whisperer": "Whisperer",
+        "channeler": "Channeler",
+        "custom": "Custom"
+      },
+      "TalentSources": {
+        "innate": "Innate",
+        "eso": "ESO (Enhancement Suppling Organism)",
+        "abbe": "ABBE (Artificial Biological Body Enhancement)",
+        "juice": "Juice",
+        "artifact": "Artifact",
+        "other": "Other"
+      },
+      "Drawbacks": {
+        "title": "Weird Drawbacks",
+        "strangeDependency": "Strange Dependency",
+        "strangeDependencyDesc": "Your body craves an odd substance to benefit from Taking a Breather",
+        "weakness": "Weakness",
+        "weaknessDesc": "Suffer Level 1 Harm when in contact with a certain substance",
+        "trauma": "Trauma",
+        "traumaDesc": "Start Glitched on an Approach due to stigma or related life event"
+      },
+      "WeaknessSubstances": {
+        "coldIron": "Cold Iron",
+        "silver": "Silver",
+        "salt": "Salt",
+        "sunlight": "Sunlight",
+        "custom": "Custom"
+      },
+      "Consequences": {
+        "drain": "Drain",
+        "drainDesc": "Withstand to improve effect. Suffer Level 2 Harm (Drained).",
+        "residue": "Residue",
+        "residueDesc": "Unnatural powers leave traceable energy.",
+        "surge": "Surge",
+        "surgeDesc": "Too much unbound Weird energy causes major complications."
+      },
+      "GearTypes": {
+        "catalyst": "Custom Catalyst",
+        "catalystDesc": "Wands, talismans, crystalized Weird. Improves Meta-Talent control.",
+        "juice": "Juice",
+        "juiceDesc": "Homebrew elixir granting temporary MeTa. Extremely addictive.",
+        "spellZine": "Spell Zine",
+        "spellZineDesc": "Handmade pamphlet manifesting a MeTa effect before burning.",
+        "eso": "ESO",
+        "esoDesc": "Enhancement Suppling Organism. Symbiote granting Meta-Talents.",
+        "abbe": "ABBE",
+        "abbeDesc": "Artificial Biological Body Enhancement. Biomechanic power suit.",
+        "metaArtifact": "Meta-Artifact"
+      },
+      "Suppliers": {
+        "sigmaBiotech": "Sigma Biotech Solutions",
+        "babaYaga": "Baba Yaga's",
+        "shadowMethod": "The Shadow Method"
+      },
+      "Factions": {
+        "shadowMethod": "The Shadow Method",
+        "shadowMethodDesc": "Skeptical collective of scientists and hacktivists.",
+        "elder": "The Elder",
+        "elderDesc": "Dragon commanding worshipers from an old arcology.",
+        "gathering": "The Gathering",
+        "gatheringDesc": "Consortium of meta-talented with political influence."
+      },
+      "Threats": {
+        "spirits": "Spirits",
+        "spiritsDesc": "Erratic intangible beings from other realities.",
+        "aberrants": "Aberrants",
+        "aberrantsDesc": "Living beings touched and transformed by the Weird.",
+        "melds": "Melds",
+        "meldsDesc": "Artifacts intermingling cybertech and Weird.",
+        "barghex": "Barghex",
+        "jinkiLichen": "Jinki Lichen",
+        "harpy": "Harpy",
+        "gremlin": "Gremlin",
+        "fuser": "Fuser"
+      }
+    },
+    "PRDTR": {
+      "title": "PRDTR",
+      "subtitle": "Biosphere-5 Survival",
+      "synergy": "Synergy",
+      "synergyDesc": "Crew resource for teamwork. Spend instead of Stress for Assist, Lead, Protect.",
+      "recover": "Recover",
+      "recoverDesc": "Restore all Synergy when Taking a Breather with teamwork.",
+      "Factions": {
+        "insurgents": "Insurgents",
+        "insurgentsDesc": "Rebels hiding in the jungle rim after attacking APX.",
+        "corpSec": "Corporate Security",
+        "corpSecDesc": "Agents brought in by APX to restore order.",
+        "scavengers": "Scavengers",
+        "scavengersDesc": "Opportunists out for themselves in the chaos."
+      },
+      "NPCs": {
+        "sargeHeinlein": "Markus 'Sarge' Heinlein",
+        "sargeHeinleinDesc": "Skilled Corp Sec agent. Infamous war vet.",
+        "eli": "Eli",
+        "eliDesc": "Charismatic synthetic. Insurgency leader with DATABASE access.",
+        "oldFinn": "Old Finn",
+        "oldFinnDesc": "Skilled hustler. Complete crook who can get anything.",
+        "janeDoe": "Jane Doe",
+        "janeDoeDesc": "Amnesic with knowledge of PRDTR behavioral patterns."
+      },
+      "Locations": {
+        "selketHeights": "Selket Heights",
+        "agricultureCenter": "Agriculture Center",
+        "apxFacility": "APX Facility",
+        "lab19a": "Lab 19A",
+        "meatLab": "Meat Lab",
+        "easternLaunchpad": "Eastern Launchpad",
+        "corpSecBase": "Corp Sec Base",
+        "controlStation": "Control Station",
+        "floodedBase": "Flooded Base"
+      },
+      "ProgressTracks": {
+        "mayhem": "Mayhem",
+        "mayhemDesc": "Habitat becomes more inhospitable. Triggers catastrophe when filled.",
+        "slaughter": "Slaughter",
+        "slaughterDesc": "PRDTR hunting progress. Advances when using Augments/High-grade gear."
+      },
+      "Objectives": {
+        "a": "Escort survivors to the Eastern Launchpad",
+        "b": "Collect anomalous sample from APX facility",
+        "c": "Rescue Eli and upload the DATABASE"
+      },
+      "PRDTR": {
+        "name": "PRDTR",
+        "desc": "Prototype powersuit melded with adaptive AI. Hunts high-threat individuals.",
+        "skilledCombatant": "Skilled Combatant",
+        "otherworldly": "Otherworldly",
+        "otherworldlyDesc": "Those aware will run or be paralyzed with dread (can be Resisted).",
+        "lastResort": "Last Resort",
+        "lastResortDesc": "10-sec countdown. Detonates everything within 500m."
+      }
+    },
+    "AugmentationTypes": {
+      "cybernetic": "Cybernetic",
+      "biotech": "Biotech",
+      "nanotech": "Nanotech",
+      "heritage": "Heritage",
+      "meld": "Meld",
+      "other": "Other"
+    },
+    "GearCategories": {
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "tech": "Tech",
+      "drone": "Drone",
+      "consumable": "Consumable",
+      "weird": "Weird",
+      "misc": "Misc"
+    }
+  }
+}

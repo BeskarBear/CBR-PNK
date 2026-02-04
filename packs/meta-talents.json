@@ -1,0 +1,172 @@
+[
+  {
+    "_id": "meta000001",
+    "name": "Whisperer",
+    "type": "metaTalent",
+    "img": "icons/magic/control/silhouette-hold-beam-blue.webp",
+    "system": {
+      "description": "<p><strong>WHISPERERS</strong> reach through the Fringes to compel Spirits to do their bidding. Their versatility makes them particularly sought after—and is the reason Whisperers tend to keep a low profile about their talents.</p><p><strong>Activate</strong> the Meta-Talent to command an unbound Spirit to perform or help with a task. The more general the command, the more the spirit may try to twist it for their benefit. You establish a mind link to communicate and while in control you won't become terrified by it—though your allies might. The binding lasts until the task is complete, the spirit withers, or a few hours have passed.</p>",
+      "talentType": "whisperer",
+      "customType": "",
+      "ability": "Command and bind spirits",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. More specific commands are safer."
+    }
+  },
+  {
+    "_id": "meta000002",
+    "name": "Channeler",
+    "type": "metaTalent",
+    "img": "icons/magic/symbols/runes-star-pentagon-orange.webp",
+    "system": {
+      "description": "<p>A <strong>CHANNELER</strong> manipulates eldritch energies through methodic application of the Fundamental Principles of Neoteric Praxis, which includes complex charts, hexglyph sequences, and intonations. They reject the term 'Weird', referring to it as Quintessence.</p><p><strong>Activate</strong> to meticulously conjure a temporary effect to: influence a target's senses; generate or manipulate a natural force—flames, mist, tremors, etc; transmute inanimate matter.</p>",
+      "talentType": "channeler",
+      "customType": "",
+      "ability": "Conjure eldritch effects",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. Requires concentration and precise gestures."
+    }
+  },
+  {
+    "_id": "meta000003",
+    "name": "Whisperer (ESO-Granted)",
+    "type": "metaTalent",
+    "img": "icons/magic/control/silhouette-hold-beam-purple.webp",
+    "system": {
+      "description": "<p>Spirit-commanding abilities granted by an ESO symbiote. The symbiote requires a peculiar diet to maintain the bond.</p><p><strong>Activate</strong> the Meta-Talent to command an unbound Spirit to perform or help with a task. The binding lasts until the task is complete, the spirit withers, or a few hours have passed.</p>",
+      "talentType": "whisperer",
+      "customType": "",
+      "ability": "Command and bind spirits",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "eso",
+      "activationNotes": "Requires ESO symbiote. Costs 1 Stress."
+    }
+  },
+  {
+    "_id": "meta000004",
+    "name": "Channeler (ESO-Granted)",
+    "type": "metaTalent",
+    "img": "icons/magic/symbols/runes-star-pentagon-purple.webp",
+    "system": {
+      "description": "<p>Eldritch manipulation abilities granted by an ESO symbiote. The symbiote requires a peculiar diet to maintain the bond.</p><p><strong>Activate</strong> to conjure a temporary effect: influence senses, generate/manipulate natural forces, or transmute matter.</p>",
+      "talentType": "channeler",
+      "customType": "",
+      "ability": "Conjure eldritch effects",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "eso",
+      "activationNotes": "Requires ESO symbiote. Costs 1 Stress."
+    }
+  },
+  {
+    "_id": "meta000005",
+    "name": "Pyrokinesis",
+    "type": "metaTalent",
+    "img": "icons/magic/fire/flame-burning-hand-red.webp",
+    "system": {
+      "description": "<p>Specialized Channeler ability focused on generating and controlling fire. Can create flames from nothing, shape existing fire, and resist heat.</p><p><strong>Activate</strong> to create, shape, or extinguish flames. Larger effects or sustained control may require Drain.</p>",
+      "talentType": "channeler",
+      "customType": "",
+      "ability": "Generate and control fire",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. Withstand Drain for larger effects."
+    }
+  },
+  {
+    "_id": "meta000006",
+    "name": "Technomancy",
+    "type": "metaTalent",
+    "img": "icons/magic/lightning/bolt-strike-blue.webp",
+    "system": {
+      "description": "<p>The rare ability to interface with and manipulate technology through Weird energy. Technomancers can sense electronic systems, communicate with AIs, and cause devices to malfunction or obey.</p><p><strong>Activate</strong> to interface with nearby technology, sense electronic systems, or command compatible devices.</p>",
+      "talentType": "custom",
+      "customType": "Technomancer",
+      "ability": "Manipulate technology with Weird",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. Particularly effective against Melds and Gremlins."
+    }
+  },
+  {
+    "_id": "meta000007",
+    "name": "Precognition",
+    "type": "metaTalent",
+    "img": "icons/magic/perception/eye-ringed-glow-angry-large-teal.webp",
+    "system": {
+      "description": "<p>Glimpses of possible futures. Precogs are highly valued by megacorps as analysts and advisors—and feared by everyone else.</p><p><strong>Activate</strong> to receive vague impressions of immediate danger or possible outcomes. Cannot see specifics, only possibilities.</p>",
+      "talentType": "custom",
+      "customType": "Precog",
+      "ability": "Glimpse possible futures",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. Visions are symbolic, not literal."
+    }
+  },
+  {
+    "_id": "meta000008",
+    "name": "Telekinesis",
+    "type": "metaTalent",
+    "img": "icons/magic/control/debuff-chains-ropes-purple.webp",
+    "system": {
+      "description": "<p>The ability to move objects with the mind. Strength and precision vary—some can barely nudge a cup, others can hurl vehicles.</p><p><strong>Activate</strong> to move, manipulate, or throw objects without touching them. Heavier objects or precise control require more effort.</p>",
+      "talentType": "custom",
+      "customType": "Telekinetic",
+      "ability": "Move objects with the mind",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. Withstand Drain for heavy objects or sustained control."
+    }
+  },
+  {
+    "_id": "meta000009",
+    "name": "Empathy",
+    "type": "metaTalent",
+    "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+    "system": {
+      "description": "<p>Supernatural sensitivity to emotions. Can sense what others are feeling and, with effort, project emotions onto targets.</p><p><strong>Activate</strong> to read a target's emotional state or project a specific emotion (calm, fear, trust, etc.) onto them.</p>",
+      "talentType": "custom",
+      "customType": "Empath",
+      "ability": "Sense and project emotions",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. Projection can be Resisted."
+    }
+  },
+  {
+    "_id": "meta000010",
+    "name": "Healing Touch",
+    "type": "metaTalent",
+    "img": "icons/magic/life/heart-shadow-red.webp",
+    "system": {
+      "description": "<p>The ability to accelerate healing in others through touch. Rare and highly valued—healers are protected assets in the shadows.</p><p><strong>Activate</strong> to accelerate natural healing in a touched target. Cannot regrow lost limbs or cure diseases, but can stabilize critical wounds.</p>",
+      "talentType": "custom",
+      "customType": "Healer",
+      "ability": "Accelerate healing through touch",
+      "isSignature": false,
+      "specialResistanceUsed": false,
+      "drained": false,
+      "source": "innate",
+      "activationNotes": "Costs 1 Stress. Withstand Drain to heal more severe harm."
+    }
+  }
+]

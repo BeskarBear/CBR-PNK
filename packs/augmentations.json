@@ -1,0 +1,338 @@
+[
+  {
+    "_id": "aug0000001",
+    "name": "Racing Legs",
+    "type": "augmentation",
+    "img": "icons/equipment/leg/pants-armored-leather.webp",
+    "system": {
+      "description": "<p>High-performance cybernetic leg replacements optimized for speed and agility. Popular among couriers and getaway drivers.</p>",
+      "model": "Ashide™ Racing Legs",
+      "feature": "Enhanced running speed and jump distance",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Legs",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000002",
+    "name": "Therma-Vision Optics",
+    "type": "augmentation",
+    "img": "icons/equipment/head/goggles-mask-leather-brown.webp",
+    "system": {
+      "description": "<p>Cybernetic eye implants with thermal imaging overlay. See heat signatures through walls and in complete darkness.</p>",
+      "model": "OmniVu™ Thermal Suite",
+      "feature": "Thermal vision and low-light enhancement",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Eyes",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000003",
+    "name": "Wired Reflexes",
+    "type": "augmentation",
+    "img": "icons/commodities/biological/nerve-cell-dendrite-orange.webp",
+    "system": {
+      "description": "<p>Neural boosters that dramatically increase reaction time. The world seems to slow down when activated.</p>",
+      "model": "Synapse™ Reflex Booster",
+      "feature": "Lightning-fast reaction time",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Nervous System",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000004",
+    "name": "Cybernetic Arm",
+    "type": "augmentation",
+    "img": "icons/equipment/hand/gauntlet-armored-red.webp",
+    "system": {
+      "description": "<p>Full arm replacement with enhanced strength and integrated tools. Can crush metal and punch through walls.</p>",
+      "model": "TitanGrip™ Mk.III",
+      "feature": "Augmented strength and hidden compartment",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Arm",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000005",
+    "name": "Neural Interface",
+    "type": "augmentation",
+    "img": "icons/commodities/tech/plug-connector-silver.webp",
+    "system": {
+      "description": "<p>Direct neural link for interfacing with the Grid, vehicles, and compatible systems. Essential for serious netrunners.</p>",
+      "model": "GridJack™ Neural Port",
+      "feature": "Direct machine interface and data transfer",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Head",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000006",
+    "name": "Subdermal Armor",
+    "type": "augmentation",
+    "img": "icons/magic/defensive/shield-barrier-blades-teal.webp",
+    "system": {
+      "description": "<p>Armored mesh woven beneath the skin. Provides ballistic protection without visible modification.</p>",
+      "model": "DermShield™ Weave",
+      "feature": "Hidden ballistic protection",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Torso",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000007",
+    "name": "Voice Modulator",
+    "type": "augmentation",
+    "img": "icons/commodities/tech/speaker-steel-grey.webp",
+    "system": {
+      "description": "<p>Cybernetic throat implant that can mimic any voice or produce inhuman sounds.</p>",
+      "model": "VoxShift™ Modulator",
+      "feature": "Voice mimicry and modification",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Throat",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000008",
+    "name": "Toxin Filters",
+    "type": "augmentation",
+    "img": "icons/commodities/biological/organ-liver-red.webp",
+    "system": {
+      "description": "<p>Biotech organ enhancement that filters toxins, drugs, and poisons from the bloodstream.</p>",
+      "model": "CleanBlood™ Filter System",
+      "feature": "Poison and drug resistance",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "biotech",
+      "location": "Internal",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000009",
+    "name": "Adrenal Booster",
+    "type": "augmentation",
+    "img": "icons/consumables/potions/vial-cork-red.webp",
+    "system": {
+      "description": "<p>Biotech gland implant that releases synthetic adrenaline on demand for burst of strength and speed.</p>",
+      "model": "RushGland™ Adrenal Implant",
+      "feature": "On-demand adrenaline surge",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "biotech",
+      "location": "Internal",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000010",
+    "name": "Retractable Claws",
+    "type": "augmentation",
+    "img": "icons/commodities/claws/claw-bear-brown-grey.webp",
+    "system": {
+      "description": "<p>Mono-molecular blades that extend from the fingertips. Lethal in close combat.</p>",
+      "model": "RazorTip™ Combat Claws",
+      "feature": "Concealed finger blades",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Hands",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000011",
+    "name": "Nanobot Swarm",
+    "type": "augmentation",
+    "img": "icons/commodities/biological/cell-cells-grey.webp",
+    "system": {
+      "description": "<p>Microscopic robots in the bloodstream that repair damage and fight infections.</p>",
+      "model": "NanoMed™ Repair System",
+      "feature": "Accelerated healing",
+      "grade": "high",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "nanotech",
+      "location": "Internal",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000012",
+    "name": "Neural Firewall",
+    "type": "augmentation",
+    "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+    "system": {
+      "description": "<p>ICE-like protection built into the neural interface. Defends against hacking and brainjack attempts.</p>",
+      "model": "MindGuard™ ICE Suite",
+      "feature": "Mental hacking defense",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "cybernetic",
+      "location": "Head",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000013",
+    "name": "Elfoid Heritage",
+    "type": "augmentation",
+    "img": "icons/creatures/mammals/humanoid-fox-cat-archer.webp",
+    "system": {
+      "description": "<p>Meta-human heritage. Elfoids are slender and usually stand slightly taller than typical humans. Pointy ears and unusual hair/eye colors (violet, silver) are common. Frequently develop heightened sensory perception and resistance against human diseases.</p>",
+      "model": "",
+      "feature": "Heightened senses, disease resistance",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "heritage",
+      "location": "",
+      "heritageType": "elfoid",
+      "heritageTraits": ["heightenedSenses", "diseaseResistance"],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000014",
+    "name": "Dwarfoid Heritage",
+    "type": "augmentation",
+    "img": "icons/creatures/mammals/humanoid-beard-black.webp",
+    "system": {
+      "description": "<p>Meta-human heritage. Dwarfoids are much smaller and stouter than humans. Subtle pointy ears and profuse facial hair growth are commonly expressed. They've shown elevated resistance to toxins and supernatural endurance.</p>",
+      "model": "",
+      "feature": "Toxin resistance, supernatural endurance",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "heritage",
+      "location": "",
+      "heritageType": "dwarfoid",
+      "heritageTraits": ["toxinResistance", "supernaturalEndurance"],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000015",
+    "name": "Goblinoid Heritage",
+    "type": "augmentation",
+    "img": "icons/creatures/mammals/humanoid-horned-rider.webp",
+    "system": {
+      "description": "<p>Meta-human heritage. Goblinoids have the largest variety of physical traits—either very tall and burly or frail and shorter than dwarfoids. They frequently develop elongated limbs, tusks, or other animal-like traits (horns, fangs, bat ears, tails, feathery limbs, dense fur). They present uncanny pain tolerance and accelerated tissue regeneration.</p>",
+      "model": "",
+      "feature": "Pain tolerance, accelerated regeneration",
+      "grade": "mid",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "heritage",
+      "location": "",
+      "heritageType": "goblinoid",
+      "heritageTraits": ["painTolerance", "regeneration"],
+      "isMeld": false,
+      "meldOrigin": ""
+    }
+  },
+  {
+    "_id": "aug0000016",
+    "name": "Technorganic Meld",
+    "type": "augmentation",
+    "img": "icons/commodities/tech/tube-chamber-lightning.webp",
+    "system": {
+      "description": "<p>A cybernetic augmentation that has been transformed by Weird energy into something between machine and organism. Unpredictable but powerful.</p>",
+      "model": "Unknown Origin",
+      "feature": "Weird-enhanced capabilities",
+      "grade": "high",
+      "glitched": false,
+      "specialResistanceUsed": false,
+      "isSignature": false,
+      "type": "meld",
+      "location": "",
+      "heritageType": "",
+      "heritageTraits": [],
+      "isMeld": true,
+      "meldOrigin": "Former cybernetic"
+    }
+  }
+]

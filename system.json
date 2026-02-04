@@ -1,0 +1,59 @@
+{
+  "id": "cbrpnk",
+  "title": "CBR+PNK",
+  "description": "Cyberpunk one-shots Forged in the Dark. Run in the shadows of a gritty, ultraviolent world.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [{
+    "name": "beskarbear"
+  }],
+  "esmodules": ["module/cbrpnk.mjs"],
+  "styles": ["styles/cbrpnk.css"],
+  "languages": [{
+    "lang": "en",
+    "name": "English",
+    "path": "lang/en.json"
+  }],
+  "documentTypes": {
+    "Actor": ["runner"],
+    "Item": ["gear", "augmentation", "metaTalent"]
+  },
+  "packs": [
+    {
+      "name": "gear",
+      "label": "Gear",
+      "path": "packs/gear.json",
+      "type": "Item",
+      "system": "cbrpnk"
+    },
+    {
+      "name": "weird-gear",
+      "label": "+Weird Gear",
+      "path": "packs/weird-gear.json",
+      "type": "Item",
+      "system": "cbrpnk"
+    },
+    {
+      "name": "augmentations",
+      "label": "Augmentations",
+      "path": "packs/augmentations.json",
+      "type": "Item",
+      "system": "cbrpnk"
+    },
+    {
+      "name": "meta-talents",
+      "label": "Meta-Talents",
+      "path": "packs/meta-talents.json",
+      "type": "Item",
+      "system": "cbrpnk"
+    }
+  ],
+  "socket": false,
+  "background": "systems/cbrpnk/assets/background.webp",
+  "url": "https://github.com/beskarbear/cbrpnk",
+  "manifest": "https://github.com/beskarbear/cbrpnk/releases/latest/download/system.json",
+  "download": "https://github.com/beskarbear/cbrpnk/releases/latest/download/cbrpnk.zip"
+}
